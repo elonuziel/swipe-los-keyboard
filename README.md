@@ -18,7 +18,7 @@ A universal flashable **Magisk**, **KernelSU**, and **APatch** module that enabl
 ## Installation
 
 1. Download or build `dist/AOSP-Swipe-Typing-Universal.zip`.
-2. **KernelSU (v3.0+ / KernelSU-Next) only:** Make sure you have **one** active metamodule installed (for example, [`meta-overlayfs`](https://github.com/KernelSU-Modules-Repo/meta-overlayfs), Magic Mount, or Hybrid Mount) and reboot once before expecting `/system` or `/product` mounts to take effect. *(Magisk handles mounting natively and does not need a metamodule.)*
+2. **KernelSU (v3.0+ / KernelSU-Next) only:** Make sure you have **one** active metamodule installed (for example, [`meta-overlayfs`](https://github.com/KernelSU-Modules-Repo/meta-overlayfs), Magic Mount, or Hybrid Mount) and **reboot once *before* flashing this module**. *(If you flashed `aosp_swipe_lib` before installing `meta-overlayfs`, re-flash `aosp_swipe_lib` so `meta-overlayfs` copies its files into `modules.img`.)* *(Magisk handles mounting natively and does not need a metamodule.)*
 3. Open **Magisk**, **KernelSU**, or **APatch** → **Modules** → **Install from storage** and select the zip.
 4. Reboot your device.
 5. Enable gesture typing in keyboard settings:
@@ -32,7 +32,13 @@ During flashing, `customize.sh`:
 2. Inspects `ro.product.cpu.abilist64`, `ro.product.cpu.abilist32`, `ro.product.cpu.abi`, and `$ARCH` to move only the matching ARM shared library (or libraries) into place.
 3. Checks `getconf PAGESIZE` (if available) and logs a warning if running on a 16 KB page-size kernel (`16384`).
 4. Removes the temporary `$MODPATH/libs` directory so unused binaries are not left behind.
-5. Sets ownership and permissions with `set_perm_recursive "$MODPATH" 0 0 0755 0644`.
+5. Sets ownership, permissions (`0755` / `0644`), and SELinux contexts (`u:object_r:system_file:s0` globally, and `u:object_r:system_lib_file:s0` on `lib/` and `lib64/` to match stock Android).
+
+## Tested On
+
+- **Samsung Galaxy Tab A 10.5 Wi-Fi (SM-T590 / `gta2xlwifi`)** — LineageOS 24 (Android 17, API 37), kernel `4.9.337-perf+`, SELinux `Enforcing`, KernelSU + `meta-overlayfs` v1.3.1 (confirmed loading cleanly via `nativeloader` and persisting across reboot alongside other modules such as `stevenblock`).
+
+> **Note for older kernels (e.g., 4.9) with `meta-overlayfs`:** Running `metamount.sh` manually *after* boot when another module has already bind-mounted a child path under `/system` (like `/system/etc/hosts`) can fail with `ENOSYS` (`Function not implemented`). At normal boot this does not occur because `metamount.sh` runs before `post-mount.sh`.
 
 ## Repository Structure
 

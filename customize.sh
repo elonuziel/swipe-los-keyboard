@@ -4,7 +4,7 @@
 
 ui_print "********************************************"
 ui_print "  AOSP Swipe Typing (libjni_latinimegoogle) "
-ui_print "  Version: v1.0 (Universal)                 "
+ui_print "  Version: v1.1 (Universal)                 "
 ui_print "********************************************"
 
 # 1. Detect Android API level & version
@@ -130,13 +130,20 @@ if [ "$SUPPORT_ARM32" -eq 1 ]; then
   INSTALLED="${INSTALLED} /${REL_BASE}/lib/libjni_latinimegoogle.so"
 fi
 
-# 4. Clean up temporary libs directory and set permissions
+# 4. Clean up temporary libs directory and set permissions + SELinux contexts
 rm -rf "$MODPATH/libs"
 set_perm_recursive "$MODPATH" 0 0 0755 0644
+if [ -d "$TARGET_BASE/lib64" ]; then
+  set_perm_recursive "$TARGET_BASE/lib64" 0 0 0755 0644 u:object_r:system_lib_file:s0
+fi
+if [ -d "$TARGET_BASE/lib" ]; then
+  set_perm_recursive "$TARGET_BASE/lib" 0 0 0755 0644 u:object_r:system_lib_file:s0
+fi
 
 # 5. Finish & user instructions
 ui_print " "
 ui_print "- Permissions set (dirs: 0755, files: 0644)"
+ui_print "- SELinux context set on lib dirs (system_lib_file)"
 ui_print "- Installed files:${INSTALLED}"
 ui_print " "
 ui_print "********************************************"
