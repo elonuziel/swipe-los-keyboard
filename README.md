@@ -18,9 +18,10 @@ A universal flashable **Magisk**, **KernelSU**, and **APatch** module that enabl
 ## Installation
 
 1. Download or build `dist/AOSP-Swipe-Typing-Universal.zip`.
-2. Open **Magisk**, **KernelSU**, or **APatch** → **Modules** → **Install from storage** and select the zip.
-3. Reboot your device.
-4. Enable gesture typing in keyboard settings:
+2. **KernelSU (v3.0+ / KernelSU-Next) only:** Make sure you have **one** active metamodule installed (for example, [`meta-overlayfs`](https://github.com/KernelSU-Modules-Repo/meta-overlayfs), Magic Mount, or Hybrid Mount) and reboot once before expecting `/system` or `/product` mounts to take effect. *(Magisk handles mounting natively and does not need a metamodule.)*
+3. Open **Magisk**, **KernelSU**, or **APatch** → **Modules** → **Install from storage** and select the zip.
+4. Reboot your device.
+5. Enable gesture typing in keyboard settings:
    **Settings → System → Languages & input → On-screen keyboard → Android Keyboard (AOSP) → Gesture typing → Enable gesture typing**.
 
 ## How It Works
