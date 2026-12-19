@@ -1,0 +1,6 @@
+id=aosp_swipe_lib
+name=AOSP Swipe Typing (libjni_latinimegoogle)
+version=v1.0
+versionCode=1
+author=swipe-los-keyboard
+description=Universal Magisk, KernelSU, and APatch module enabling gesture/swipe typing on the stock AOSP / LineageOS keyboard (LatinIME) by dynamically installing libjni_latinimegoogle.so for the device's Android API level and ARM architecture.

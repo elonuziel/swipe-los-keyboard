@@ -1,0 +1,19 @@
+# Build output
+dist/
+*.zip
+
+# Editor & IDE directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary & log files
+*.tmp
+*.bak
+*.log

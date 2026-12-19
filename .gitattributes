@@ -1,0 +1,17 @@
+# Ensure Unix (LF) line endings for Android shell scripts and module metadata
+* text=auto eol=lf
+
+*.sh text eol=lf
+*.prop text eol=lf
+META-INF/com/google/android/update-binary text eol=lf
+META-INF/com/google/android/updater-script text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+LICENSE text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Treat native libraries and archives strictly as binary
+*.so binary
+*.zip binary

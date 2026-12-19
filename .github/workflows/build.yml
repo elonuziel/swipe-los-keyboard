@@ -1,0 +1,66 @@
+name: Build Module
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate shell scripts
+        run: |
+          sh -n customize.sh build.sh META-INF/com/google/android/update-binary
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck -s sh -e SC2154 customize.sh
+            shellcheck -s sh build.sh
+          fi
+
+      - name: Verify bundled ELF libraries
+        run: |
+          file libs/arm64-v8a/libjni_latinimegoogle.so | grep -q "ELF 64-bit.*ARM aarch64"
+          file libs/armeabi-v7a/libjni_latinimegoogle.so | grep -q "ELF 32-bit.*ARM"
+
+      - name: Build module zip
+        run: |
+          chmod +x build.sh
+          ./build.sh
+          unzip -l dist/AOSP-Swipe-Typing-Universal.zip
+          unzip -t dist/AOSP-Swipe-Typing-Universal.zip
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AOSP-Swipe-Typing-Universal
+          path: dist/AOSP-Swipe-Typing-Universal.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: AOSP-Swipe-Typing-Universal
+          path: dist
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/AOSP-Swipe-Typing-Universal.zip
+          generate_release_notes: true
